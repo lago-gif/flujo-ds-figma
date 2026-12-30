@@ -14,6 +14,13 @@ Flujo de Figma a código: el diseño manda en Figma y el código lo sigue.
 
 Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la opacidad va de 0 a 1 (50 en Figma es 0.5).
 
+### Cómo se nombran
+
+- **primitive** dice qué valor es. Color, espacio y tamaño van con números: en espacio y tamaño, 100 son 4 px. La letra va con nombres: `semibold`, `md`. En borde y opacidad, el nombre es el valor.
+- **semantic** dice para qué sirve: `color/text/brand`, `space/action/padding-x`. El nombre indica el uso, no el color: `neutral` puede ser blanco.
+- **component** dice qué parte usa cada componente: `button/text/primary`.
+- `default` solo aparece donde hay, o va a haber, otros estados como `hover`.
+
 ## Ver Storybook en un ordenador
 
 Hace falta Node 22.
