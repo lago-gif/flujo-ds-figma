@@ -1,0 +1,57 @@
+{
+  "file": "https://www.figma.com/design/rQShZSwSNfpQkdsy4gYIGI/ds-figma",
+  "readAt": "2026-12-30",
+  "collections": {
+    "primitive": {
+      "color/magenta/600": { "type": "COLOR", "value": "#c02aa4" },
+      "color/white": { "type": "COLOR", "value": "#ffffff" },
+      "color/transparent": { "type": "COLOR", "value": "#ffffff00" },
+      "space/100": { "type": "FLOAT", "value": 4 },
+      "space/300": { "type": "FLOAT", "value": 12 },
+      "space/600": { "type": "FLOAT", "value": 24 },
+      "size/500": { "type": "FLOAT", "value": 20 },
+      "radius/full": { "type": "FLOAT", "value": 999 },
+      "border-width/100": { "type": "FLOAT", "value": 1 },
+      "opacity/50": { "type": "FLOAT", "value": 50 }
+    },
+    "semantic": {
+      "color/background/brand/default": { "type": "COLOR", "value": "{primitive/color/magenta/600}", "description": "Fondo de la acción principal" },
+      "color/background/neutral": { "type": "COLOR", "value": "{primitive/color/white}", "description": "Fondo de las acciones secundarias" },
+      "color/background/transparent": { "type": "COLOR", "value": "{primitive/color/transparent}", "description": "Sin fondo: se ve lo que hay detrás" },
+      "color/text/brand": { "type": "COLOR", "value": "{primitive/color/magenta/600}", "description": "Texto de marca sobre fondo claro" },
+      "color/text/inverted": { "type": "COLOR", "value": "{primitive/color/white}", "description": "Texto sobre fondo de marca" },
+      "color/border/brand": { "type": "COLOR", "value": "{primitive/color/magenta/600}", "description": "Borde de marca" },
+      "color/border/transparent": { "type": "COLOR", "value": "{primitive/color/transparent}", "description": "Borde que no se ve, para conservar el tamaño" },
+      "color/icon/brand": { "type": "COLOR", "value": "{primitive/color/magenta/600}", "description": "Icono de marca sobre fondo claro" },
+      "color/icon/inverted": { "type": "COLOR", "value": "{primitive/color/white}", "description": "Icono sobre fondo de marca" },
+      "space/action/x": { "type": "FLOAT", "value": "{primitive/space/600}", "description": "Margen interior horizontal de una acción" },
+      "space/action/y": { "type": "FLOAT", "value": "{primitive/space/300}", "description": "Margen interior vertical de una acción" },
+      "space/action/gap": { "type": "FLOAT", "value": "{primitive/space/100}", "description": "Separación entre el icono y el texto de una acción" },
+      "size/icon/action": { "type": "FLOAT", "value": "{primitive/size/500}", "description": "Tamaño del icono de una acción" },
+      "radius/action": { "type": "FLOAT", "value": "{primitive/radius/full}", "description": "Esquinas de una acción" },
+      "border-width/action": { "type": "FLOAT", "value": "{primitive/border-width/100}", "description": "Grosor del borde de una acción" },
+      "opacity/disabled": { "type": "FLOAT", "value": "{primitive/opacity/50}", "description": "Opacidad de lo que no se puede usar" }
+    },
+    "component": {
+      "button/background/primary/default": { "type": "COLOR", "value": "{semantic/color/background/brand/default}", "description": "Fondo del botón primary" },
+      "button/background/secondary": { "type": "COLOR", "value": "{semantic/color/background/neutral}", "description": "Fondo del botón secondary" },
+      "button/background/ghost": { "type": "COLOR", "value": "{semantic/color/background/transparent}", "description": "Fondo del botón ghost" },
+      "button/text/primary": { "type": "COLOR", "value": "{semantic/color/text/inverted}", "description": "Texto del botón primary" },
+      "button/text/secondary": { "type": "COLOR", "value": "{semantic/color/text/brand}", "description": "Texto del botón secondary" },
+      "button/text/ghost": { "type": "COLOR", "value": "{semantic/color/text/brand}", "description": "Texto del botón ghost" },
+      "button/border/primary": { "type": "COLOR", "value": "{semantic/color/border/brand}", "description": "Borde del botón primary" },
+      "button/border/secondary": { "type": "COLOR", "value": "{semantic/color/border/brand}", "description": "Borde del botón secondary" },
+      "button/border/ghost": { "type": "COLOR", "value": "{semantic/color/border/transparent}", "description": "Borde del botón ghost" },
+      "button/icon-color/primary": { "type": "COLOR", "value": "{semantic/color/icon/inverted}", "description": "Color del icono del botón primary" },
+      "button/icon-color/secondary": { "type": "COLOR", "value": "{semantic/color/icon/brand}", "description": "Color del icono del botón secondary" },
+      "button/icon-color/ghost": { "type": "COLOR", "value": "{semantic/color/icon/brand}", "description": "Color del icono del botón ghost" },
+      "button/icon-size": { "type": "FLOAT", "value": "{semantic/size/icon/action}", "description": "Tamaño del icono" },
+      "button/padding-x": { "type": "FLOAT", "value": "{semantic/space/action/x}", "description": "Margen interior horizontal" },
+      "button/padding-y": { "type": "FLOAT", "value": "{semantic/space/action/y}", "description": "Margen interior vertical" },
+      "button/gap": { "type": "FLOAT", "value": "{semantic/space/action/gap}", "description": "Separación entre el icono y el texto" },
+      "button/radius": { "type": "FLOAT", "value": "{semantic/radius/action}", "description": "Radio de las esquinas" },
+      "button/border-width": { "type": "FLOAT", "value": "{semantic/border-width/action}", "description": "Grosor del borde" },
+      "button/opacity/disabled": { "type": "FLOAT", "value": "{semantic/opacity/disabled}", "description": "Opacidad del botón desactivado" }
+    }
+  }
+}
