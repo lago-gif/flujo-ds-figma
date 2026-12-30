@@ -1,0 +1,117 @@
+{
+  "name": "Button",
+  "status": "Propuesto: falta el visto bueno de los puntos con source \"propuesto\"",
+  "figma": "https://www.figma.com/design/rQShZSwSNfpQkdsy4gYIGI/ds-figma?node-id=2-15",
+  "code": "src/components/button.tsx",
+  "sources": {
+    "figma": "Leído del componente de Figma",
+    "deducido": "No está en Figma: lo ha deducido Claude",
+    "propuesto": "No está en Figma: lo decide una persona"
+  },
+  "purpose": {
+    "source": "figma",
+    "value": "Lanzar una acción: reservar, enviar, guardar."
+  },
+  "neverUseFor": {
+    "source": "figma",
+    "value": "Ir a otra página. Para eso, un enlace."
+  },
+  "props": {
+    "variant": {
+      "source": "figma",
+      "values": [
+        "primary",
+        "secondary",
+        "ghost"
+      ],
+      "default": "primary"
+    },
+    "disabled": {
+      "source": "figma",
+      "values": [
+        false,
+        true
+      ],
+      "default": false
+    },
+    "children": {
+      "source": "figma",
+      "type": "text",
+      "required": true,
+      "note": "Solo texto, igual que en Figma. Que sea obligatorio es deducido."
+    },
+    "iconEnd": {
+      "source": "figma",
+      "type": "icon",
+      "required": false,
+      "note": "Une iconEnd y showIconEnd de Figma: en código, para no mostrar el icono basta con no ponerlo. En Figma el icono sale por defecto; en código no. Es deducido."
+    }
+  },
+  "tokens": {
+    "source": "figma",
+    "values": [
+      "component.button.background.primary.default",
+      "component.button.background.secondary",
+      "component.button.background.ghost",
+      "component.button.text.primary",
+      "component.button.text.secondary",
+      "component.button.text.ghost",
+      "component.button.border.primary",
+      "component.button.border.secondary",
+      "component.button.border.ghost",
+      "component.button.icon-color.primary",
+      "component.button.icon-color.secondary",
+      "component.button.icon-color.ghost",
+      "component.button.icon-size",
+      "component.button.padding-x",
+      "component.button.padding-y",
+      "component.button.gap",
+      "component.button.radius",
+      "component.button.border-width",
+      "component.button.opacity.disabled",
+      "component.button.font-family",
+      "component.button.font-size",
+      "component.button.font-weight",
+      "component.button.line-height",
+      "component.button.letter-spacing"
+    ]
+  },
+  "behavior": {
+    "hover": {
+      "source": "propuesto",
+      "value": "primary se oscurece (#961f80). secondary y ghost se rellenan de rosa claro (#fdf0fa). Pulsado se ve igual. Solo con ratón, no en pantallas táctiles.",
+      "needsVariables": true
+    },
+    "focus": {
+      "source": "propuesto",
+      "value": "Anillo magenta de 2 px, separado 2 px del botón. Solo sale al moverse con el teclado.",
+      "needsVariables": true
+    },
+    "keyboard": {
+      "source": "propuesto",
+      "value": "Se llega con Tab y se activa con Intro o Espacio. Desactivado, Tab lo salta."
+    },
+    "loading": {
+      "source": "propuesto",
+      "value": "Un círculo que gira ocupa el sitio del texto y del icono. El botón no cambia de ancho, no admite otro clic y conserva el foco. El lector de pantalla sigue leyendo el texto."
+    }
+  },
+  "rules": [
+    {
+      "source": "deducido",
+      "value": "Un solo primary por grupo de acciones."
+    },
+    {
+      "source": "deducido",
+      "value": "ghost es para acciones de poco peso, como quitar filtros."
+    },
+    {
+      "source": "deducido",
+      "value": "El texto empieza por un verbo y dice qué va a pasar."
+    },
+    {
+      "source": "deducido",
+      "value": "El icono acompaña al texto, no lo sustituye. El lector de pantalla no lo lee."
+    }
+  ]
+}
