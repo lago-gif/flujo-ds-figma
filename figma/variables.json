@@ -14,10 +14,10 @@
       "border-width/100": { "type": "FLOAT", "value": 1 },
       "opacity/50": { "type": "FLOAT", "value": 50 },
       "font-family/inter": { "type": "STRING", "value": "Inter" },
-      "font-size/400": { "type": "FLOAT", "value": 16 },
-      "font-weight/600": { "type": "FLOAT", "value": 600 },
-      "line-height/500": { "type": "FLOAT", "value": 20 },
-      "letter-spacing/0": { "type": "FLOAT", "value": 0 }
+      "font-size/md": { "type": "FLOAT", "value": 16 },
+      "font-weight/semibold": { "type": "FLOAT", "value": 600 },
+      "line-height/md": { "type": "FLOAT", "value": 20 },
+      "letter-spacing/normal": { "type": "FLOAT", "value": 0 }
     },
     "semantic": {
       "color/background/brand/default": { "type": "COLOR", "value": "{primitive/color/magenta/600}", "description": "Fondo de la acción principal" },
@@ -37,10 +37,10 @@
       "border-width/action": { "type": "FLOAT", "value": "{primitive/border-width/100}", "description": "Grosor del borde de una acción" },
       "opacity/disabled": { "type": "FLOAT", "value": "{primitive/opacity/50}", "description": "Opacidad de lo que no se puede usar" },
       "font-family/action": { "type": "STRING", "value": "{primitive/font-family/inter}", "description": "Fuente de una acción" },
-      "font-size/action": { "type": "FLOAT", "value": "{primitive/font-size/400}", "description": "Tamaño de letra de una acción" },
-      "font-weight/action": { "type": "FLOAT", "value": "{primitive/font-weight/600}", "description": "Grosor de letra de una acción" },
-      "line-height/action": { "type": "FLOAT", "value": "{primitive/line-height/500}", "description": "Alto de línea de una acción" },
-      "letter-spacing/action": { "type": "FLOAT", "value": "{primitive/letter-spacing/0}", "description": "Espacio entre letras de una acción" }
+      "font-size/action": { "type": "FLOAT", "value": "{primitive/font-size/md}", "description": "Tamaño de letra de una acción" },
+      "font-weight/action": { "type": "FLOAT", "value": "{primitive/font-weight/semibold}", "description": "Grosor de letra de una acción" },
+      "line-height/action": { "type": "FLOAT", "value": "{primitive/line-height/md}", "description": "Alto de línea de una acción" },
+      "letter-spacing/action": { "type": "FLOAT", "value": "{primitive/letter-spacing/normal}", "description": "Espacio entre letras de una acción" }
     },
     "component": {
       "button/background/primary/default": { "type": "COLOR", "value": "{semantic/color/background/brand/default}", "description": "Fondo del botón primary" },
