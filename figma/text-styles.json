@@ -1,0 +1,14 @@
+{
+  "file": "https://www.figma.com/design/rQShZSwSNfpQkdsy4gYIGI/ds-figma",
+  "readAt": "2026-12-30",
+  "textStyles": {
+    "button/label": {
+      "description": "Letra del texto del botón. Cada valor sale de una variable button/…",
+      "fontFamily": "{component/button/font-family}",
+      "fontSize": "{component/button/font-size}",
+      "fontWeight": "{component/button/font-weight}",
+      "lineHeight": "{component/button/line-height}",
+      "letterSpacing": "{component/button/letter-spacing}"
+    }
+  }
+}

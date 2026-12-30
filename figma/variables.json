@@ -3,16 +3,21 @@
   "readAt": "2026-12-30",
   "collections": {
     "primitive": {
-      "color/magenta/600": { "type": "COLOR", "value": "#c02aa4" },
-      "color/white": { "type": "COLOR", "value": "#ffffff" },
-      "color/transparent": { "type": "COLOR", "value": "#ffffff00" },
-      "space/100": { "type": "FLOAT", "value": 4 },
-      "space/300": { "type": "FLOAT", "value": 12 },
-      "space/600": { "type": "FLOAT", "value": 24 },
-      "size/500": { "type": "FLOAT", "value": 20 },
-      "radius/full": { "type": "FLOAT", "value": 999 },
-      "border-width/100": { "type": "FLOAT", "value": 1 },
-      "opacity/50": { "type": "FLOAT", "value": 50 }
+      "color/magenta/600": { "type": "COLOR", "value": "#c02aa4", "description": "Magenta de marca" },
+      "color/white": { "type": "COLOR", "value": "#ffffff", "description": "Blanco" },
+      "color/transparent": { "type": "COLOR", "value": "#ffffff00", "description": "Sin color: se ve lo que hay detrás" },
+      "space/100": { "type": "FLOAT", "value": 4, "description": "Escala de espacio: 100 son 4 px" },
+      "space/300": { "type": "FLOAT", "value": 12, "description": "Escala de espacio: 100 son 4 px" },
+      "space/600": { "type": "FLOAT", "value": 24, "description": "Escala de espacio: 100 son 4 px" },
+      "size/500": { "type": "FLOAT", "value": 20, "description": "Escala de tamaño: 100 son 4 px" },
+      "radius/full": { "type": "FLOAT", "value": 999, "description": "Esquinas redondas del todo" },
+      "border-width/1": { "type": "FLOAT", "value": 1, "description": "El nombre es el grosor en px" },
+      "opacity/50": { "type": "FLOAT", "value": 50, "description": "El nombre es el porcentaje" },
+      "font-family/inter": { "type": "STRING", "value": "Inter", "description": "Fuente Inter" },
+      "font-size/md": { "type": "FLOAT", "value": 16, "description": "Tamaño de letra mediano" },
+      "font-weight/semibold": { "type": "FLOAT", "value": 600, "description": "Grosor semibold" },
+      "line-height/md": { "type": "FLOAT", "value": 20, "description": "Alto de línea para font-size/md" },
+      "letter-spacing/normal": { "type": "FLOAT", "value": 0, "description": "Sin espacio añadido entre letras" }
     },
     "semantic": {
       "color/background/brand/default": { "type": "COLOR", "value": "{primitive/color/magenta/600}", "description": "Fondo de la acción principal" },
@@ -24,13 +29,18 @@
       "color/border/transparent": { "type": "COLOR", "value": "{primitive/color/transparent}", "description": "Borde que no se ve, para conservar el tamaño" },
       "color/icon/brand": { "type": "COLOR", "value": "{primitive/color/magenta/600}", "description": "Icono de marca sobre fondo claro" },
       "color/icon/inverted": { "type": "COLOR", "value": "{primitive/color/white}", "description": "Icono sobre fondo de marca" },
-      "space/action/x": { "type": "FLOAT", "value": "{primitive/space/600}", "description": "Margen interior horizontal de una acción" },
-      "space/action/y": { "type": "FLOAT", "value": "{primitive/space/300}", "description": "Margen interior vertical de una acción" },
+      "space/action/padding-x": { "type": "FLOAT", "value": "{primitive/space/600}", "description": "Margen interior horizontal de una acción" },
+      "space/action/padding-y": { "type": "FLOAT", "value": "{primitive/space/300}", "description": "Margen interior vertical de una acción" },
       "space/action/gap": { "type": "FLOAT", "value": "{primitive/space/100}", "description": "Separación entre el icono y el texto de una acción" },
-      "size/icon/action": { "type": "FLOAT", "value": "{primitive/size/500}", "description": "Tamaño del icono de una acción" },
+      "size/action/icon": { "type": "FLOAT", "value": "{primitive/size/500}", "description": "Tamaño del icono de una acción" },
       "radius/action": { "type": "FLOAT", "value": "{primitive/radius/full}", "description": "Esquinas de una acción" },
-      "border-width/action": { "type": "FLOAT", "value": "{primitive/border-width/100}", "description": "Grosor del borde de una acción" },
-      "opacity/disabled": { "type": "FLOAT", "value": "{primitive/opacity/50}", "description": "Opacidad de lo que no se puede usar" }
+      "border-width/action": { "type": "FLOAT", "value": "{primitive/border-width/1}", "description": "Grosor del borde de una acción" },
+      "opacity/disabled": { "type": "FLOAT", "value": "{primitive/opacity/50}", "description": "Opacidad de lo que no se puede usar" },
+      "font-family/action": { "type": "STRING", "value": "{primitive/font-family/inter}", "description": "Fuente de una acción" },
+      "font-size/action": { "type": "FLOAT", "value": "{primitive/font-size/md}", "description": "Tamaño de letra de una acción" },
+      "font-weight/action": { "type": "FLOAT", "value": "{primitive/font-weight/semibold}", "description": "Grosor de letra de una acción" },
+      "line-height/action": { "type": "FLOAT", "value": "{primitive/line-height/md}", "description": "Alto de línea de una acción" },
+      "letter-spacing/action": { "type": "FLOAT", "value": "{primitive/letter-spacing/normal}", "description": "Espacio entre letras de una acción" }
     },
     "component": {
       "button/background/primary/default": { "type": "COLOR", "value": "{semantic/color/background/brand/default}", "description": "Fondo del botón primary" },
@@ -45,13 +55,18 @@
       "button/icon-color/primary": { "type": "COLOR", "value": "{semantic/color/icon/inverted}", "description": "Color del icono del botón primary" },
       "button/icon-color/secondary": { "type": "COLOR", "value": "{semantic/color/icon/brand}", "description": "Color del icono del botón secondary" },
       "button/icon-color/ghost": { "type": "COLOR", "value": "{semantic/color/icon/brand}", "description": "Color del icono del botón ghost" },
-      "button/icon-size": { "type": "FLOAT", "value": "{semantic/size/icon/action}", "description": "Tamaño del icono" },
-      "button/padding-x": { "type": "FLOAT", "value": "{semantic/space/action/x}", "description": "Margen interior horizontal" },
-      "button/padding-y": { "type": "FLOAT", "value": "{semantic/space/action/y}", "description": "Margen interior vertical" },
+      "button/icon-size": { "type": "FLOAT", "value": "{semantic/size/action/icon}", "description": "Tamaño del icono" },
+      "button/padding-x": { "type": "FLOAT", "value": "{semantic/space/action/padding-x}", "description": "Margen interior horizontal" },
+      "button/padding-y": { "type": "FLOAT", "value": "{semantic/space/action/padding-y}", "description": "Margen interior vertical" },
       "button/gap": { "type": "FLOAT", "value": "{semantic/space/action/gap}", "description": "Separación entre el icono y el texto" },
       "button/radius": { "type": "FLOAT", "value": "{semantic/radius/action}", "description": "Radio de las esquinas" },
       "button/border-width": { "type": "FLOAT", "value": "{semantic/border-width/action}", "description": "Grosor del borde" },
-      "button/opacity/disabled": { "type": "FLOAT", "value": "{semantic/opacity/disabled}", "description": "Opacidad del botón desactivado" }
+      "button/opacity/disabled": { "type": "FLOAT", "value": "{semantic/opacity/disabled}", "description": "Opacidad del botón desactivado" },
+      "button/font-family": { "type": "STRING", "value": "{semantic/font-family/action}", "description": "Fuente del texto" },
+      "button/font-size": { "type": "FLOAT", "value": "{semantic/font-size/action}", "description": "Tamaño de la letra" },
+      "button/font-weight": { "type": "FLOAT", "value": "{semantic/font-weight/action}", "description": "Grosor de la letra" },
+      "button/line-height": { "type": "FLOAT", "value": "{semantic/line-height/action}", "description": "Alto de línea del texto" },
+      "button/letter-spacing": { "type": "FLOAT", "value": "{semantic/letter-spacing/action}", "description": "Espacio entre letras del texto" }
     }
   }
 }
