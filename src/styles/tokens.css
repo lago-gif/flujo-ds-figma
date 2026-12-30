@@ -10,6 +10,11 @@
   --primitive-radius-full: 999px;
   --primitive-border-width-100: 1px;
   --primitive-opacity-50: 0.5;
+  --primitive-font-family-inter: "Inter";
+  --primitive-font-size-400: 16px;
+  --primitive-font-weight-600: 600;
+  --primitive-line-height-500: 20px;
+  --primitive-letter-spacing-0: 0px;
   --semantic-color-background-brand-default: var(--primitive-color-magenta-600);
   --semantic-color-background-neutral: var(--primitive-color-white);
   --semantic-color-background-transparent: var(--primitive-color-transparent);
@@ -26,6 +31,11 @@
   --semantic-radius-action: var(--primitive-radius-full);
   --semantic-border-width-action: var(--primitive-border-width-100);
   --semantic-opacity-disabled: var(--primitive-opacity-50);
+  --semantic-font-family-action: var(--primitive-font-family-inter);
+  --semantic-font-size-action: var(--primitive-font-size-400);
+  --semantic-font-weight-action: var(--primitive-font-weight-600);
+  --semantic-line-height-action: var(--primitive-line-height-500);
+  --semantic-letter-spacing-action: var(--primitive-letter-spacing-0);
   --component-button-background-primary-default: var(--semantic-color-background-brand-default);
   --component-button-background-secondary: var(--semantic-color-background-neutral);
   --component-button-background-ghost: var(--semantic-color-background-transparent);
@@ -45,4 +55,9 @@
   --component-button-radius: var(--semantic-radius-action);
   --component-button-border-width: var(--semantic-border-width-action);
   --component-button-opacity-disabled: var(--semantic-opacity-disabled);
+  --component-button-font-family: var(--semantic-font-family-action);
+  --component-button-font-size: var(--semantic-font-size-action);
+  --component-button-font-weight: var(--semantic-font-weight-action);
+  --component-button-line-height: var(--semantic-line-height-action);
+  --component-button-letter-spacing: var(--semantic-letter-spacing-action);
 }

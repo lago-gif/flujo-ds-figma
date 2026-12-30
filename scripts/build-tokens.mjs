@@ -33,6 +33,8 @@ function rawValue(path, { $type, $value }) {
     if (typeof $value.value !== 'number' || !['px', 'rem'].includes($value.unit)) throw new Error(`${path}: falta un número con unidad px o rem`);
     return `${$value.value}${$value.unit}`;
   }
+  if ($type === 'fontFamily' && typeof $value === 'string') return JSON.stringify($value);
+  if ($type === 'fontWeight' && typeof $value === 'number') return String($value);
   if ($type === 'number' && typeof $value === 'number') return String($value);
   throw new Error(`${path}: tipo o valor no admitido (${$type})`);
 }
