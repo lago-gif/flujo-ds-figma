@@ -5,6 +5,14 @@ Flujo de Figma a código: el diseño manda en Figma y el código lo sigue.
 - Las reglas de trabajo están en [AGENTS.md](AGENTS.md).
 - Lo que falta por decidir está en [GAPS.md](GAPS.md).
 
+## Tokens
+
+- `figma/variables.json`: lista de las variables que hay en Figma, tal como se leyeron.
+- `tokens/tokens.json`: esas mismas variables en formato DTCG.
+- `src/styles/tokens.css`: lo que usan los componentes. Lo genera `npm run tokens`; no se edita a mano.
+
+Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la opacidad va de 0 a 1 (50 en Figma es 0.5).
+
 ## Ver Storybook en un ordenador
 
 Hace falta Node 22.
