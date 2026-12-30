@@ -35,9 +35,9 @@
   --component-button-border-primary: var(--semantic-color-border-brand);
   --component-button-border-secondary: var(--semantic-color-border-brand);
   --component-button-border-ghost: var(--semantic-color-border-transparent);
-  --component-button-icon-primary: var(--semantic-color-icon-inverted);
-  --component-button-icon-secondary: var(--semantic-color-icon-brand);
-  --component-button-icon-ghost: var(--semantic-color-icon-brand);
+  --component-button-icon-color-primary: var(--semantic-color-icon-inverted);
+  --component-button-icon-color-secondary: var(--semantic-color-icon-brand);
+  --component-button-icon-color-ghost: var(--semantic-color-icon-brand);
   --component-button-icon-size: var(--semantic-size-icon-action);
   --component-button-padding-x: var(--semantic-space-action-x);
   --component-button-padding-y: var(--semantic-space-action-y);
