@@ -8,6 +8,7 @@ Flujo de Figma a código: el diseño manda en Figma y el código lo sigue.
 ## Tokens
 
 - `figma/variables.json`: lista de las variables que hay en Figma, tal como se leyeron.
+- `figma/text-styles.json`: lista de los text styles que hay en Figma y las variables que usa cada uno.
 - `tokens/tokens.json`: esas mismas variables en formato DTCG.
 - `src/styles/tokens.css`: lo que usan los componentes. Lo genera `npm run tokens`; no se edita a mano.
 
