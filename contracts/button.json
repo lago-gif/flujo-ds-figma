@@ -1,0 +1,135 @@
+{
+  "name": "Button",
+  "status": "Aprobado por Fernando el 2026-12-31",
+  "figma": "https://www.figma.com/design/rQShZSwSNfpQkdsy4gYIGI/ds-figma?node-id=2-15",
+  "code": "src/components/button.tsx",
+  "sources": {
+    "figma": "Leído del componente de Figma",
+    "deducido": "No está en Figma: lo ha deducido Claude",
+    "aprobado": "No está en Figma: lo propuso Claude y lo aprobó Fernando"
+  },
+  "purpose": {
+    "source": "figma",
+    "value": "Lanzar una acción: reservar, enviar, guardar."
+  },
+  "neverUseFor": {
+    "source": "figma",
+    "value": "Ir a otra página. Para eso, un enlace."
+  },
+  "props": {
+    "variant": {
+      "source": "figma",
+      "values": [
+        "primary",
+        "secondary",
+        "ghost"
+      ],
+      "default": "primary"
+    },
+    "disabled": {
+      "source": "figma",
+      "values": [
+        false,
+        true
+      ],
+      "default": false
+    },
+    "children": {
+      "source": "figma",
+      "type": "text",
+      "required": true,
+      "note": "Solo texto, igual que en Figma. Que sea obligatorio es deducido."
+    },
+    "iconEnd": {
+      "source": "figma",
+      "type": "icon",
+      "required": false,
+      "note": "Une iconEnd y showIconEnd de Figma: en código, para no mostrar el icono basta con no ponerlo. En Figma el icono sale por defecto; en código no. Es deducido. El svg usa currentColor para tomar el color de la variante."
+    },
+    "loading": {
+      "source": "aprobado",
+      "values": [
+        false,
+        true
+      ],
+      "default": false
+    }
+  },
+  "tokens": {
+    "source": "figma",
+    "note": "Las variables de hover y focus-… se crearon en Figma después de aprobar este contrato.",
+    "values": [
+      "component.button.background.primary.default",
+      "component.button.background.primary.hover",
+      "component.button.background.secondary.default",
+      "component.button.background.secondary.hover",
+      "component.button.background.ghost.default",
+      "component.button.background.ghost.hover",
+      "component.button.text.primary",
+      "component.button.text.secondary",
+      "component.button.text.ghost",
+      "component.button.border.primary.default",
+      "component.button.border.primary.hover",
+      "component.button.border.secondary",
+      "component.button.border.ghost",
+      "component.button.icon-color.primary",
+      "component.button.icon-color.secondary",
+      "component.button.icon-color.ghost",
+      "component.button.icon-size",
+      "component.button.padding-x",
+      "component.button.padding-y",
+      "component.button.gap",
+      "component.button.radius",
+      "component.button.border-width",
+      "component.button.focus-color",
+      "component.button.focus-width",
+      "component.button.focus-offset",
+      "component.button.opacity.disabled",
+      "component.button.font-family",
+      "component.button.font-size",
+      "component.button.font-weight",
+      "component.button.line-height",
+      "component.button.letter-spacing"
+    ]
+  },
+  "behavior": {
+    "hover": {
+      "source": "aprobado",
+      "value": "primary se oscurece. secondary y ghost se rellenan de rosa claro. Solo con ratón: en pantallas táctiles no se queda puesto. Pulsado se ve igual."
+    },
+    "focus": {
+      "source": "aprobado",
+      "value": "Anillo magenta, separado del botón. Solo sale al moverse con el teclado."
+    },
+    "keyboard": {
+      "source": "aprobado",
+      "value": "Se llega con Tab y se activa con Intro o Espacio. Desactivado, Tab lo salta."
+    },
+    "loading": {
+      "source": "aprobado",
+      "value": "Un círculo que gira ocupa el sitio del texto y del icono. El botón no cambia de ancho, no admite otro clic y conserva el foco. El lector de pantalla sigue leyendo el texto."
+    }
+  },
+  "rules": [
+    {
+      "source": "deducido",
+      "value": "Un solo primary por grupo de acciones."
+    },
+    {
+      "source": "deducido",
+      "value": "ghost es para acciones de poco peso, como quitar filtros."
+    },
+    {
+      "source": "deducido",
+      "value": "El texto empieza por un verbo y dice qué va a pasar."
+    },
+    {
+      "source": "deducido",
+      "value": "El icono acompaña al texto, no lo sustituye. El lector de pantalla no lo lee."
+    },
+    {
+      "source": "deducido",
+      "value": "Cómo se ve no se cambia desde fuera: el componente no acepta className ni style."
+    }
+  ]
+}
