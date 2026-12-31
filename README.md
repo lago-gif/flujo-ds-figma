@@ -21,6 +21,12 @@ Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la
 - **component** dice qué parte usa cada componente: `button/text/primary`.
 - `default` solo aparece donde hay, o va a haber, otros estados como `hover`.
 
+## Componentes
+
+- `contracts/button.json`: qué opciones tiene Button, qué variables usa y cómo se comporta. Cada punto dice si estaba en Figma, si se ha deducido o si lo aprobó una persona.
+- `src/components/button.tsx`: el botón, hecho según su contrato.
+- `src/styles/fonts.css`: la fuente Inter, incluida en el proyecto.
+
 ## Ver Storybook en un ordenador
 
 Hace falta Node 22.
@@ -30,4 +36,4 @@ npm install
 npm run storybook
 ```
 
-Todavía no hay componentes, así que Storybook se abre vacío y avisa de que no encuentra historias.
+Button todavía no tiene historias, así que Storybook se abre vacío y avisa de que no encuentra historias.
