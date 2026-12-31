@@ -1,0 +1,16 @@
+{
+  "file": "https://www.figma.com/design/rQShZSwSNfpQkdsy4gYIGI/ds-figma",
+  "readAt": "2026-12-31",
+  "components": {
+    "Button": {
+      "nodeId": "2:15",
+      "props": {
+        "variant": { "type": "VARIANT", "values": ["primary", "secondary", "ghost"], "default": "primary" },
+        "disabled": { "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        "children": { "type": "TEXT", "default": "Call to action" },
+        "showIconEnd": { "type": "BOOLEAN", "default": true },
+        "iconEnd": { "type": "INSTANCE_SWAP", "default": "IconCart" }
+      }
+    }
+  }
+}

@@ -15,6 +15,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/addon-mcp": "^11.1.2",
     "@storybook/react-vite": "^11.1.2",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

@@ -8,6 +8,7 @@ Flujo de Figma a código: el diseño manda en Figma y el código lo sigue.
 ## Tokens
 
 - `figma/variables.json`: lista de las variables que hay en Figma, tal como se leyeron.
+- `figma/components.json`: lista de los componentes que hay en Figma y sus propiedades.
 - `figma/text-styles.json`: lista de los text styles que hay en Figma y las variables que usa cada uno.
 - `tokens/tokens.json`: esas mismas variables en formato DTCG.
 - `src/styles/tokens.css`: lo que usan los componentes. Lo genera `npm run tokens`; no se edita a mano.
@@ -25,6 +26,8 @@ Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la
 
 - `contracts/button.json`: qué opciones tiene Button, qué variables usa y cómo se comporta. Cada punto dice si estaba en Figma, si se ha deducido o si lo aprobó una persona.
 - `src/components/button.tsx`: el botón, hecho según su contrato.
+- `src/components/button.stories.tsx`: los ejemplos de Button que se ven en Storybook.
+- `src/components/icon-cart.tsx`: el icono IconCart de Figma.
 - `src/styles/fonts.css`: la fuente Inter, incluida en el proyecto.
 
 ## Ver Storybook en un ordenador
@@ -36,4 +39,8 @@ npm install
 npm run storybook
 ```
 
-Button todavía no tiene historias, así que Storybook se abre vacío y avisa de que no encuentra historias.
+Con Storybook abierto, un agente puede consultar los componentes en `http://localhost:6006/mcp`.
+
+## Storybook publicado
+
+Al fusionar en `main`, una GitHub Action (`.github/workflows/publicar-storybook.yml`) lo publica en https://lago-gif.github.io/flujo-ds-figma/. Necesita, una sola vez: Settings > Pages > Source > GitHub Actions. La web publicada no incluye el MCP.
