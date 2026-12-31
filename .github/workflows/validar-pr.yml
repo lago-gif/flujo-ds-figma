@@ -1,0 +1,25 @@
+# El corrector automático: en cada PR comprueba que todo coincide. Si algo falla, la PR sale en rojo.
+name: Validar PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Figma, tokens, contrato y código coinciden
+        run: npm run check
+      - name: Tipos
+        run: npm run typecheck
+      - name: Storybook se construye
+        run: npm run build-storybook
