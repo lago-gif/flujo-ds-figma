@@ -30,6 +30,21 @@ Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la
 - `src/components/icon-cart.tsx`: el icono IconCart de Figma.
 - `src/styles/fonts.css`: la fuente Inter, incluida en el proyecto.
 
+## Validación
+
+`npm run check` falla si:
+
+- `tokens.css` no está al día.
+- Un componente o una pantalla usa un color a mano o una variable que no existe.
+- Las propiedades no coinciden entre el contrato, el código y `figma/components.json`.
+- Los valores de los tokens no coinciden con `figma/variables.json`.
+
+No cuentan como diferencia: `state`, que solo existe en Figma; `showIconEnd`, que en código equivale a no poner `iconEnd`; y lo que el contrato marca como no sacado de Figma, como `loading`.
+
+Una GitHub Action (`.github/workflows/validar-pr.yml`) ejecuta `check`, los tipos y el build de Storybook en cada PR.
+
+El corrector no ve Figma en directo: compara con la lista guardada en `figma/`. Si alguien cambia algo en Figma, hay que volver a leerlo para que se entere.
+
 ## Ver Storybook en un ordenador
 
 Hace falta Node 22.
