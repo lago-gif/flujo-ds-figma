@@ -1,0 +1,38 @@
+/* Sigue el marco Pantallas/Reserva de Figma. El color y el grosor del texto normal,
+   el espacio de pantalla y el enlace no tienen token o componente propio: ver GAPS.md. */
+.reserva {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitive-space-600);
+  padding: var(--primitive-space-600);
+  background: var(--semantic-color-background-neutral);
+  font-family: var(--primitive-font-family-inter), sans-serif;
+  font-size: var(--primitive-font-size-md);
+  line-height: var(--primitive-line-height-md);
+  letter-spacing: var(--primitive-letter-spacing-normal);
+}
+
+.reserva__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitive-space-100);
+}
+.reserva__texto > :is(h2, p) {
+  margin: 0;
+}
+.reserva__texto > h2 {
+  font-size: inherit;
+  font-weight: var(--primitive-font-weight-semibold);
+}
+
+.reserva__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitive-space-300);
+}
+.reserva__acciones > a {
+  padding: var(--semantic-space-action-padding-y) var(--semantic-space-action-padding-x);
+  color: var(--semantic-color-text-brand);
+  font-weight: var(--primitive-font-weight-semibold);
+  text-align: center;
+}

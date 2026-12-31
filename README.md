@@ -28,6 +28,7 @@ Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la
 - `src/components/button.tsx`: el botón, hecho según su contrato.
 - `src/components/button.stories.tsx`: los ejemplos de Button que se ven en Storybook.
 - `src/components/icon-cart.tsx`: el icono IconCart de Figma.
+- `src/screens/`: las pantallas hechas con esos componentes. En Storybook, en Pantallas.
 - `src/styles/fonts.css`: la fuente Inter, incluida en el proyecto.
 
 ## Validación
