@@ -6,6 +6,53 @@ Flujo de Figma a código: el diseño manda en Figma y el código lo sigue.
 - Lo que falta por decidir está en [GAPS.md](GAPS.md).
 - Storybook publicado: https://lago-gif.github.io/flujo-ds-figma/
 
+## Qué leer
+
+Si diseñas, el original está en [Figma](https://www.figma.com/design/rQShZSwSNfpQkdsy4gYIGI/ds-figma): cómo se ve, las propiedades y los valores. Aquí solo necesitas una carpeta y un archivo:
+
+| Dónde | Qué encuentras |
+| --- | --- |
+| [`contracts/`](contracts/button.json) | La ficha de cada componente: para qué sirve, sus propiedades (`props`), sus reglas y lo que Figma no dice, como el teclado o la carga. Cada punto indica si estaba en Figma, si se ha deducido o si lo aprobó una persona |
+| [`GAPS.md`](GAPS.md) | Lo que falta por decidir |
+
+Para ver el resultado no hace falta abrir el código: está en [Storybook](https://lago-gif.github.io/flujo-ds-figma/).
+
+### Las demás carpetas
+
+No hace falta leerlas para diseñar.
+
+| Carpeta | Qué es | Quién la escribe |
+| --- | --- | --- |
+| `figma/` | La lista de lo que hay en Figma, para poder compararlo | Claude, leyendo Figma |
+| `tokens/` | Las variables de Figma traducidas a un formato estándar (DTCG) | Claude, a partir de Figma |
+| `src/components/` | Los componentes programados y sus iconos | Claude, siguiendo Figma y el contrato |
+| `src/screens/` | Las pantallas hechas con esos componentes, como Reserva | Claude, siguiendo Figma |
+| `src/styles/` | `tokens.css`, los tokens traducidos a CSS, que es lo que lee la web, y `fonts.css`, que carga la fuente Inter | `tokens.css` se genera solo; `fonts.css`, Claude |
+| `scripts/` | Dos robots: uno traduce los tokens a CSS y otro es el corrector (`check`) | Claude |
+| `.storybook/` | La configuración de Storybook. Los ejemplos están en `src/` | Claude |
+| `.github/workflows/` | Lo que GitHub hace solo: comprobar cada PR y publicar Storybook | Claude |
+
+Los archivos sueltos:
+
+- `AGENTS.md`: las reglas que sigue la IA. `CLAUDE.md` solo le dice a Claude que lea ese archivo.
+- `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts` y `.gitignore`: configuración técnica. No hace falta abrirlos.
+
+### El camino de un color
+
+1. En **Figma** se decide el valor de la variable.
+2. `figma/variables.json` lo **apunta** en la lista.
+3. `tokens/tokens.json` lo **traduce** a un formato estándar.
+4. `src/styles/tokens.css` lo **traduce** para la web. Se genera solo.
+5. `src/components/button.css` lo **usa** en el botón.
+
+Del 2 al 5 se encarga Claude cuando le avisas de que has cambiado Figma.
+
+### Por qué un componente tiene tres archivos
+
+- `button.tsx`: **qué es**. Su estructura y sus propiedades, como el componente de Figma.
+- `button.css`: **cómo se ve**. Color, márgenes, hover y foco.
+- `button.stories.tsx`: **cómo se enseña**. Los ejemplos que se ven en Storybook.
+
 ## Cómo se hace un cambio
 
 1. Cambias algo en Figma.
@@ -45,28 +92,14 @@ GitHub no puede mirar el archivo de Figma. Por eso la carpeta `figma/` guarda un
 
 Si la lista cambia y el código no, la PR sale en rojo. Es lo que se busca: en este repositorio manda Figma y falta llevar el cambio al código.
 
-## Tokens
-
-- `tokens/tokens.json`: las variables de Figma en formato DTCG.
-- `src/styles/tokens.css`: lo que usan los componentes. Lo genera `npm run tokens`; no se edita a mano.
-
-Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la opacidad va de 0 a 1 (50 en Figma es 0.5).
-
-### Cómo se nombran
+## Cómo se nombran los tokens
 
 - **primitive** dice qué valor es. Color, espacio y tamaño van con números: en espacio y tamaño, 100 son 4 px. La letra va con nombres: `semibold`, `md`. En borde y opacidad, el nombre es el valor.
 - **semantic** dice para qué sirve: `color/text/brand`, `space/action/padding-x`. El nombre indica el uso, no el color: `neutral` puede ser blanco.
 - **component** dice qué parte usa cada componente: `button/text/primary`.
 - `default` solo aparece donde hay, o va a haber, otros estados como `hover`.
 
-## Componentes
-
-- `contracts/button.json`: qué opciones tiene Button, qué variables usa y cómo se comporta. Cada punto dice si estaba en Figma, si se ha deducido o si lo aprobó una persona.
-- `src/components/button.tsx`: el botón, hecho según su contrato.
-- `src/components/button.stories.tsx`: los ejemplos de Button que se ven en Storybook.
-- `src/components/icon-cart.tsx`: el icono IconCart de Figma.
-- `src/screens/`: las pantallas hechas con esos componentes. En Storybook, en Pantallas.
-- `src/styles/fonts.css`: la fuente Inter, incluida en el proyecto.
+Figma guarda números sin unidad. En `tokens.json`, las medidas llevan `px` y la opacidad va de 0 a 1 (50 en Figma es 0.5).
 
 ## Para quien programa
 
