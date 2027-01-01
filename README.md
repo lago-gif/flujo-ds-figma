@@ -37,7 +37,7 @@ GitHub no puede mirar el archivo de Figma. Por eso la carpeta `figma/` guarda un
 
 - `figma/variables.json`: las variables y su valor.
 - `figma/components.json`: los componentes y sus propiedades.
-- `figma/text-styles.json`: los text styles y las variables que usa cada uno. `check` todavía no la compara.
+- `figma/text-styles.json`: los text styles y las variables que usa cada uno.
 
 **¿Quién la hace?** Claude: lee Figma y la escribe. No se edita a mano.
 
@@ -88,6 +88,7 @@ Hace falta Node 22.
 - Un componente no tiene contrato. Los iconos no lo necesitan.
 - Las propiedades no coinciden entre el contrato, el código y `figma/components.json`.
 - Los valores de los tokens no coinciden con `figma/variables.json`.
+- La letra de un componente no usa las mismas variables que sus text styles en `figma/text-styles.json`. El nombre los une: `button/label` es de Button. De un text style que no sea de un componente solo se mira que sus variables existan.
 
 No cuentan como diferencia: `state`, que solo existe en Figma; `showIconEnd`, que en código equivale a no poner `iconEnd`; y lo que el contrato marca como no sacado de Figma, como `loading`.
 
