@@ -210,12 +210,70 @@ function checkVariables({ values }) {
   }
 }
 
+// 5. Cada componente usa la letra de sus text styles
+// button/label es de Button: se compara con button.css.
+const TEXT_PROPERTIES = {
+  fontFamily: 'font-family',
+  fontSize: 'font-size',
+  fontWeight: 'font-weight',
+  lineHeight: 'line-height',
+  letterSpacing: 'letter-spacing',
+};
+
+function checkTextStyles({ tokens }) {
+  const path = 'figma/text-styles.json';
+  const styles = Object.entries(readJson(path).textStyles).map(([name, { description, ...properties }]) => {
+    const variables = {};
+    for (const [property, value] of Object.entries(properties)) {
+      const token = typeof value === 'string' && value.match(/^\{(.+)\}$/)?.[1].replaceAll('/', '.');
+      const title = `El text style ${name} no se puede comparar`;
+      if (!TEXT_PROPERTIES[property]) {
+        fail(title, [path, `El corrector no conoce la propiedad ${property}`], 'pide a Claude que la añada al corrector');
+      } else if (!token) {
+        fail(title, [path, `${property}: ${value}, sin variable`], 'enlaza ese valor a una variable en Figma y pide a Claude que vuelva a leerlo');
+      } else if (!tokens.has(token)) {
+        fail(`El text style ${name} usa una variable que no existe`, [path, `${property}: ${token}`], FIX_FIGMA);
+      }
+      variables[property] = token ? `var(${cssName(token)})` : String(value);
+    }
+    return { name, variables };
+  });
+
+  for (const file of readdirSync('contracts').filter((name) => name.endsWith('.json'))) {
+    const { name, code } = readJson(`contracts/${file}`);
+    const cssFile = code.replace(/\.tsx$/, '.css');
+    const css = existsSync(cssFile) ? read(cssFile).replace(/\/\*[\s\S]*?\*\//g, '') : '';
+    const prefix = `${code.split('/').pop().replace(/\.tsx$/, '')}/`;
+    const own = styles.filter((style) => style.name.startsWith(prefix));
+    for (const [property, cssProperty] of Object.entries(TEXT_PROPERTIES)) {
+      const inFigma = new Set(own.map(({ variables }) => variables[property]).filter(Boolean));
+      const declarations = css.matchAll(new RegExp(`(?<![\\w-])${cssProperty}\\s*:\\s*([^;}]+)`, 'g'));
+      const inCode = new Set(
+        [...declarations]
+          // De "var(--x), sans-serif" cuenta la variable; lo demás es la letra de reserva.
+          .map(([, value]) => value.match(/^var\(\s*--[\w-]+\s*\)/)?.[0] ?? value.trim())
+          .filter((value) => value !== 'inherit'),
+      );
+      if (kindOf([...inFigma]) === kindOf([...inCode])) continue;
+      fail(
+        `${name}: ${cssProperty} no coincide con el text style de Figma`,
+        [
+          `Figma (${own.map((style) => style.name).join(', ') || 'sin text style'}): ${[...inFigma].join(', ') || 'no existe'}`,
+          `Código (${cssFile}): ${[...inCode].join(', ') || 'no existe'}`,
+        ],
+        FIX_FIGMA,
+      );
+    }
+  }
+}
+
 try {
   const tokens = readTokens();
   checkGeneratedCss(tokens);
   checkStyles(tokens);
   checkProps(tokens);
   checkVariables(tokens);
+  checkTextStyles(tokens);
 } catch (error) {
   fail('No se ha podido terminar la comprobación', [error.message], 'corrige ese archivo y vuelve a ejecutar npm run check');
 }
